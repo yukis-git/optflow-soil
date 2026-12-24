@@ -19,7 +19,7 @@
 ## 基本の流れ
 1. **開く:** 画像、画像フォルダー、動画のどれかを画面にドラッグ&ドロップします。「ファイル」メニューからも開けます。連番画像は番号の順に並びます。
 2. **範囲を決める:** 画像の上で、追跡する範囲(ROI)を囲みます。
-3. **フレームを選ぶ:** タイムラインの 2 つの取っ手で、最初と最後のフレームを決めます。間隔は右の「計算する範囲」で変えられます。
+3. **フレームを選ぶ:** タイムラインの 2 つの取っ手で、最初と最後のフレームを決めます。その間のどのフレームを計算するかは、画像の動きに合わせて自動で決まります。動きが大きい所は細かく、小さい所は粗くなり、最後のフレームは必ず計算します。
 4. **設定を選ぶ:** 右の「設定」で「推奨」「標準」「高速(試行用)」のどれかを選びます。
 5. **解析する:** 右の欄の下にある「解析開始」を押します。
 6. **見る、書き出す:** 結果を画面で確かめ、「書き出し」から CSV、PNG、動画にします。
@@ -52,7 +52,7 @@
 - **亀裂モデル(試験的):** 亀裂の開口(COD)と滑り(CSD)を求めます。「標準」と組み合わせてください。「高速」と GPU は使えません。
 
 ## 中止と再開
-「中止」を押すと、処理中のフレームが終わってから止まり、途中経過を保存します。同じ入力、ROI、設定、計算装置で同じ出力先を開くと、「再開」できます。解析中も自動で保存します。亀裂モデルの解析は再開できません。
+「中止」を押すと、処理中のフレームが終わってから止まり、途中経過を保存します。同じ入力を開くと「続きから再開」が出て、中断したときの ROI、範囲、設定のまま続けられます。解析中も自動で保存します。ディスクの空きが足りなくなりそうなときも、保存して止まります。亀裂モデルの解析は再開できません。
 
 以前の結果は、「ファイル」メニューの「過去の結果を開く…」で `run_001` などのフォルダーを選ぶと、もう一度表示して書き出せます。
 
@@ -90,7 +90,7 @@
 | 列 | 内容 |
 |---|---|
 | `frame_index` | 結果の番号 |
-| `time_s` | 時刻(秒) |
+| `time_s` | 時刻(秒)。画像フォルダーではフレーム番号 |
 | `x0_px`、`y0_px` | 最初のフレームでの位置(px) |
 | `ux_px`、`uy_px` | 変位(px) |
 | `x_px`、`y_px` | 動いた後の位置(px) |
@@ -114,7 +114,7 @@ Windows では、⌘ の代わりに Ctrl を使います。
 | ⌘⇧F | 結果のフォルダーを開く |
 
 ## 更新
-画面の右上の「新着情報」で版ごとの変更点を、「設定」で更新の状態を見られます。自動更新は「設定」で止められます。
+画面の右上の「新着情報」で版ごとの変更点を、「アプリの設定」で更新の状態を見られます。自動更新は「アプリの設定」で止められます。
 
 ## 困ったとき
 - **動画が開けない:** `ffmpeg` と `ffprobe` があるか確かめてください。
@@ -142,9 +142,9 @@ An app that measures the displacement and the strain of every pixel in pictures 
 **Use.**
 1. Drop pictures, a folder of pictures or a video on the window.
 2. Mark the region (ROI) on the picture: 矩形 (rectangle, key M) or 多角形 (polygon, key L; close it with Enter).
-3. Set the first and the last frame with the two handles of the timeline.
+3. Set the first and the last frame with the two handles of the timeline. The app chooses the frames to compute between them by how much the picture moves: close together where it moves much, far apart where it moves little, and always the last one.
 4. Choose a preset: 推奨 (recommended), 標準 (standard; for cracks) or 高速 (fast; for trials only, **not for values you report**).
-5. Press 解析開始 (start). 中止 stops and saves the progress; 再開 resumes it.
+5. Press 解析開始 (start). 中止 stops and saves the progress; 続きから再開 resumes it.
 6. Look at the results and write them with 書き出し (export) as CSV, PNG or MP4.
 
 A click on a round "?" explains its item (in Japanese).
