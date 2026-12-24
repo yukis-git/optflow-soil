@@ -24,6 +24,8 @@
 5. **解析する:** 右の欄の下にある「解析開始」を押します。
 6. **見る、書き出す:** 結果を画面で確かめ、「書き出し」から CSV、PNG、動画にします。
 
+2 回目からは、設定が前回の解析のものから始まります。前に解析した入力を開くと、ROI と計算する範囲も前回と同じになります。大きさが同じ別の入力では、「前回の ROI」ボタンで同じ ROI を使えます。
+
 画面の丸い「?」をクリックすると、その項目の説明が出ます。
 
 ## ROI の操作
@@ -55,12 +57,22 @@
 以前の結果は、「ファイル」メニューの「過去の結果を開く…」で `run_001` などのフォルダーを選ぶと、もう一度表示して書き出せます。
 
 ## 結果の見方
+← → キーで前後の結果に、Home と End キーで最初と最後の結果に移ります。スペースキーか画像の下の再生ボタンで、結果を順に表示します。
+
+画像の上にポインターを置くと、画像の右上に、その画素の位置、最初のフレームでの位置、gmax、ux、uy、信頼度が出ます。
+
 | 表示 | 内容 |
 |---|---|
 | gmax | 最大せん断ひずみ(工学ひずみ、単位なし) |
 | ux、uy | 最初のフレームからの変位(px)。ux は右、uy は下が正 |
 | 有効 / 信頼度 | 追跡の確かさ(0〜1) |
 | COD、CSD | 亀裂の開口と滑り(px)。亀裂モデルの解析だけ |
+
+| 画像の拡大と移動 | 操作 |
+|---|---|
+| 拡大、縮小 | トラックパッドのピンチ、⌘(Windows は Ctrl)+ スクロール、+ と - キー |
+| 動かす | ドラッグかスクロール。ROI を描いている間は、スペースキーを押しながらドラッグ |
+| 全体に戻す | 0 キー |
 
 タイムラインには、有効率(ROI の中で追跡できた画素の割合)と gmax の時間変化が出ます。**有効率が下がった区間では、残った画素だけの値になっていないか確かめてください。**
 
@@ -87,6 +99,19 @@
 | `conf` | 信頼度(0〜1) |
 | `n_fallback` | 補助の追跡でつないだ連続フレーム数(0 は通常の追跡) |
 | `cod_px`、`csd_px` | 亀裂の開口と滑り(px。亀裂モデルだけ) |
+
+「Finder で表示」(Windows は「エクスプローラーで表示」)で、結果のフォルダーと書き出したファイルを開けます。
+
+## 主なキー
+Windows では、⌘ の代わりに Ctrl を使います。
+
+| キー | 操作 |
+|---|---|
+| ⌘O / ⌘⇧O | 動画 / 画像フォルダーを開く |
+| ⌘⇧R | 過去の結果を開く |
+| ⌘Enter / ⌘. | 解析開始 / 中止 |
+| ⌘E / ⌘⇧E / ⌘S | CSV / 動画 / 表示中の画像(PNG)を書き出す |
+| ⌘⇧F | 結果のフォルダーを開く |
 
 ## 更新
 画面の右上の「新着情報」で版ごとの変更点を、「設定」で更新の状態を見られます。自動更新は「設定」で止められます。
@@ -124,7 +149,7 @@ An app that measures the displacement and the strain of every pixel in pictures 
 
 A click on a round "?" explains its item (in Japanese).
 
-**Results.** `gmax`: maximum shear strain (engineering). `ux`, `uy`: displacement from the first frame in pixels (right and down are positive). `vol`: volumetric strain (expansion is positive). `conf`: confidence, 0 to 1. `COD`, `CSD`: opening and sliding of a crack in pixels (crack model 亀裂モデル only, experimental; use it with 標準). Watch the valid fraction (有効率) over time: where it drops, the values are those of the remaining pixels only.
+**Results.** `gmax`: maximum shear strain (engineering). `ux`, `uy`: displacement from the first frame in pixels (right and down are positive). `vol`: volumetric strain (expansion is positive). `conf`: confidence, 0 to 1. `COD`, `CSD`: opening and sliding of a crack in pixels (crack model 亀裂モデル only, experimental; use it with 標準). The pointer on the picture reads the values of its pixel; pinch or ⌘/Ctrl + scroll enlarges the picture, 0 shows all of it. Watch the valid fraction (有効率) over time: where it drops, the values are those of the remaining pixels only.
 
 **Command line.** `./optflow seq --frames FOLDER_OR_VIDEO --roi roi.json --out OUTPUT`; see `./optflow --help`.
 
